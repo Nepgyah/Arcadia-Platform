@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation"
-import { GetAnimeAction } from "./action"
+import { GetAnimeAction, GetAnimeEpisodesAction } from "./action"
 
 import IconTabButton, { IconTabButtonProps } from "@/components/ui/button/iconTabButton";
-import { BarChart3, Info, Users } from "lucide-react";
+import { BarChart3, Info, Tv2, Users } from "lucide-react";
 import GetFranchiseAction from "@/actions/franchise/getFranchiseAction";
 import SectionHeader from "@/components/layout/sectionHeader";
 import StatCard from "@/components/cards/StatCard/StatCard";
@@ -12,6 +12,8 @@ import { Company } from "@/types/base";
 
 import "@/styles/layout/_media-details.scss";
 import "@/styles/pages/miru/detail.scss";
+import NodeCard from "@/components/cards/media/nodeCard";
+import EmptyData from "@/components/data/emptyData";
 
 export default async function Layout(
     {
@@ -50,8 +52,10 @@ export default async function Layout(
                 </div>
             </div>
             <div id="sub-header">
-                <div id="latest" className="arc-card">
-                    Latest
+                <div id="quick-controls">
+                    {
+                       
+                    }
                 </div>
                 <div id="stats">
                     <StatCard 

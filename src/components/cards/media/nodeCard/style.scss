@@ -1,0 +1,26 @@
+@use '@/styles/utils/variables' as *;
+
+.node-card {
+
+    .mask {
+        background: $gradient-mask-black;
+    }
+
+    &__text {
+        position: absolute;
+        bottom: 0;
+        z-index: 3;
+        padding: .5rem;
+    }
+
+    &__label {
+        font-size: $font-size-xs;
+        color: $text-muted;
+    }
+
+    &__title {
+        font-weight: bold;
+        font-size: $font-size-xl;
+        color: white;
+    }
+}

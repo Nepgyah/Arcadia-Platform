@@ -69,5 +69,11 @@ $app-colors: (
                 }
             }
         }
+
+        .node-card {
+            &__title {
+                color: $color;
+            }
+        }
     }
 }

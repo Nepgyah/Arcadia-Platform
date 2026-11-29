@@ -1,12 +1,14 @@
 import { MediaCharacter } from "@/types/base"
-import { GetAnimeAction, GetAnimeCharactersAction } from "./action"
+import { GetAnimeAction, GetAnimeCharactersAction, GetAnimeEpisodesAction } from "./action"
 import SectionHeader from "@/components/layout/sectionHeader"
 import MainCharacterCard from "@/components/cards/character/mainCharacter"
 import SectionCard from "@/components/cards/SectionCard/SectionCard"
-import { Quote } from "lucide-react"
+import { Quote, Tv2 } from "lucide-react"
 import { notFound } from "next/navigation"
 import RelationMediaCard from "@/components/cards/media/relationMediaCard"
 import { Anime } from "@/types/miru"
+import NodeCard from "@/components/cards/media/nodeCard"
+import EmptyData from "@/components/data/emptyData"
 
 export default async function Page(
     {
@@ -23,6 +25,8 @@ export default async function Page(
     }
     const anime = result.miru.anime
 
+     const episodes = await GetAnimeEpisodesAction(Number(id))
+    const latestEpisode = episodes[episodes.length - 1]
     return (
         <div id="page-anime-detail" className="page-spacing">
             <div id="summary-latest">
@@ -35,6 +39,24 @@ export default async function Page(
                     >
                         <p dangerouslySetInnerHTML={{ __html: anime.summary}}></p>
                     </SectionCard>
+                </div>
+                <div id="latest">
+                    {
+                        latestEpisode ?
+                            <NodeCard 
+                                href="#"
+                                imageSrc={latestEpisode.coverImageUrl}
+                                label="Latest Episode"
+                                title={latestEpisode.title}
+                            />
+                        :
+                            <div className="arc-card">
+                                <EmptyData 
+                                    icon={Tv2}
+                                    title="No episodes yet"
+                                />
+                            </div>
+                    }
                 </div>
             </div>
             <div id="relations">

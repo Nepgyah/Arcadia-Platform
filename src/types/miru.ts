@@ -20,5 +20,14 @@ export interface Anime extends Media {
         rankPopular: number
     },
     prequel: Anime,
-    sequels: Anime[]
+    sequels: Anime[],
+    episodes: AnimeEpisode[]
+}
+
+export interface AnimeEpisode {
+    id: number,
+    number: number,
+    title: string,
+    description: string,
+    coverImageUrl: string
 }

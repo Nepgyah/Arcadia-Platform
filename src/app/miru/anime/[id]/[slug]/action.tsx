@@ -1,7 +1,7 @@
 import { arcadiaAPI } from "@/lib/api/baseAPI";
 import { Character, MediaCharacter } from "@/types/base";
 import { Media } from "@/types/media";
-import { Anime } from "@/types/miru";
+import { Anime, AnimeEpisode } from "@/types/miru";
 
 interface GetAnimeResponse {
     miru: {
@@ -113,4 +113,35 @@ export async function GetAnimeCharactersAction(animeID: number) : Promise<MediaC
 
     const response = await arcadiaAPI.GRAPHQL<GetAnimeCharactersResponse | null>(query, variables)
     return response?.miru.anime.cast ?? []
+}
+
+interface GetAnimeEpisodesResponse {
+    miru: {
+        anime: {
+            episodes: AnimeEpisode[]
+        }
+    }
+}
+
+export async function GetAnimeEpisodesAction(animeID: number) : Promise<AnimeEpisode[] | []> {
+    const query = `
+        query ($animeID: Int!) {
+            miru {
+                anime(pk: $animeID) {
+                    episodes {
+                        id,
+                        number,
+                        title,
+                        description,
+                        coverImageUrl,
+                        url
+                    }
+                }
+            }
+        }
+    `
+    const variables = { animeID: animeID }
+
+    const response = await arcadiaAPI.GRAPHQL<GetAnimeEpisodesResponse | null>(query, variables)
+    return response?.miru.anime.episodes ?? []
 }
