@@ -25,7 +25,7 @@ export default function MediaRow({actionPromise, app}:{actionPromise: Promise<Me
                         key={idx} 
                         media={media}
                         app={app}
-                        href={`${app}/${mediaType}/${media.id}/${media.slug}`}
+                        href={`${app}/${mediaType}/${media.id}/${media.slug}/overview`}
                     />
                 ))
             }

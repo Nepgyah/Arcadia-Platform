@@ -142,7 +142,7 @@ export default async function Layout(
 const animeDetailLinks: Omit<IconTabButtonProps, 'app'>[] = [
     {
         label: 'Overview',
-        href: '',
+        href: 'overview',
         icon: <Info />
     },
     {
