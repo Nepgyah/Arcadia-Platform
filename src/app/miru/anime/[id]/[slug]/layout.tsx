@@ -52,10 +52,8 @@ export default async function Layout(
                 </div>
             </div>
             <div id="sub-header">
-                <div id="quick-controls">
-                    {
-                       
-                    }
+                <div id="quick-controls" className="arc-card">
+                   Quick Controls TBA
                 </div>
                 <div id="stats">
                     <StatCard 
