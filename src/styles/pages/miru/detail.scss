@@ -1,0 +1,54 @@
+@use '../../utils/variables' as *;
+
+#layout-anime-details {
+
+    #header {
+        #media-banner__main-title {
+            color: $miru-primary;
+        }
+    }
+
+    #sub-header {
+        #summary {
+            .section-card {
+                height: 300px;
+            }
+        }
+    }
+
+    #media-summary {
+        .section-card {
+            &__body {
+                padding: 0;
+                padding-bottom: 1rem;
+            }
+            &__body-scroll {
+                color: $text-primary;
+                padding: 1rem;
+                font-size: $font-size-sm;
+            }
+        }
+    }
+    #media-layout {
+        #media-content {
+            
+        }
+    }
+
+    #page-anime-detail {
+        #summary-latest {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+
+            .section-card {
+                height: 100%;
+            }
+        }
+        #anime-flow-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 1rem;
+        }
+    }
+}
