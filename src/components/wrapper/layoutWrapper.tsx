@@ -1,12 +1,14 @@
 'use client';
 
 import { usePathname } from "next/navigation";
-import SideNavigation from "../layout/sideNavigation";
-import TopNavigation from "../layout/topNavigation";
+
 import { MainURL } from "@/lib/data/urls";
 import { URLItem } from "@/types/misc";
 import { Theme, useBreakpointValue, useMediaQuery } from "@chakra-ui/react";
-import MobileNavigation from "../layout/mobileNavigation";
+import MobileNavigation from "../layout/navigation/mobileNavigation";
+import SideNavigation from "../layout/navigation/sideNavigation";
+import TopNavigation from "../layout/navigation/topNavigation";
+
 
 export default function LayoutWrapper({children}:{children:React.ReactNode}) {
 

@@ -1,11 +1,12 @@
 'use client';
 
+import LinkButton from "@/components/ui/button/linkButton";
 import "@/styles/layout/navigation/_mobile-navigation.scss";
 import { URLItem } from "@/types/misc";
 import { Avatar, Button, CloseButton, Drawer, Portal, Theme } from "@chakra-ui/react";
 import Link from "next/link";
 import { useState } from "react";
-import LinkButton from "../ui/button/linkButton";
+
 
 
 export default function MobileNavigation({urlSet}:{urlSet: URLItem[]}) {
