@@ -7,13 +7,21 @@
         flex-direction: column;
         row-gap: 1rem;
 
-        @include mixins.breakpoint('lg') {
+        @include mixins.breakpoint('md') {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 1rem;
         }
 
-         @include mixins.breakpoint('xl') {
+        @include mixins.breakpoint('lg') {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        @include mixins.breakpoint('desktop') {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @include mixins.breakpoint('2xl') {
             grid-template-columns: 1fr 1fr 1fr;
         }
     }
