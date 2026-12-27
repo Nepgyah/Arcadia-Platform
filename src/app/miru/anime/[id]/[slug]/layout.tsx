@@ -107,7 +107,7 @@ export default async function Layout(
                         <div className="media-details__list">
                             {
                                 anime.producer.map((producer: Company) => (
-                                    <p key={producer.slug}>{producer.name}</p>
+                                    <p key={producer.id}>{producer.name}</p>
                                 ))
                             }
                         </div>
@@ -117,7 +117,7 @@ export default async function Layout(
                         <div className="media-details__list">
                             {
                                 anime.studio.map((studio: Company) => (
-                                    <p key={studio.slug}>{studio.name}</p>
+                                    <p key={studio.id}>{studio.name}</p>
                                 ))
                             }
                         </div>
