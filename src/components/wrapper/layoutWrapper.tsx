@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { MainURL } from "@/lib/data/urls";
-import { URLItem } from "@/types/misc";
+import { UrlNode } from "@/types/misc";
 import { Theme, useBreakpointValue, useMediaQuery } from "@chakra-ui/react";
 import MobileNavigation from "../layout/navigation/mobileNavigation";
 import SideNavigation from "../layout/navigation/sideNavigation";
@@ -15,7 +15,7 @@ export default function LayoutWrapper({children}:{children:React.ReactNode}) {
     const [isMobile] = useMediaQuery(["(max-width: 1200px)"]);
     const pathname = usePathname()
 
-    const getURLs = () : URLItem[] => {
+    const getURLs = () : UrlNode[] => {
         if (pathname.startsWith('/miru')) return []
         else return MainURL
     }

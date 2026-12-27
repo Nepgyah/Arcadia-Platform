@@ -2,14 +2,14 @@
 
 import LinkButton from "@/components/ui/button/linkButton";
 import "@/styles/layout/navigation/_mobile-navigation.scss";
-import { URLItem } from "@/types/misc";
+import { URLItem, UrlNode } from "@/types/misc";
 import { Avatar, Button, CloseButton, Drawer, Portal, Theme } from "@chakra-ui/react";
 import Link from "next/link";
 import { useState } from "react";
 
 
 
-export default function MobileNavigation({urlSet}:{urlSet: URLItem[]}) {
+export default function MobileNavigation({urlSet}:{urlSet: UrlNode[]}) {
 
     const [isNavOpen, setIsNavOpen] = useState<boolean>(false)
     const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false)
@@ -56,7 +56,7 @@ function NavDrawer(
         openState,
         children
     } : {
-        urlSet: URLItem[],
+        urlSet: UrlNode[],
         children: React.ReactNode,
         openState: {
             isOpen: boolean,
@@ -89,12 +89,12 @@ function NavDrawer(
                     </Drawer.Header>
                     <Drawer.Body>
                     {
-                        urlSet.map((node: URLItem, idx: number) => (
+                        urlSet.map((node: UrlNode, idx: number) => (
                             <LinkButton 
                                 key={idx}
                                 label={node.label}
                                 href={node.href}
-                                Icon={node.icon}
+                                icon={node.icon}
                             />
                         ))
                     }

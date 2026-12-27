@@ -1,9 +1,12 @@
-import { Home, Info, Settings, Star, Users } from "lucide-react";
+import { Gamepad2, Home, Info, Settings, Star, Tv, Users } from "lucide-react";
 
 export const iconMap = {
     home: Home,
     info: Info,
     users: Users,
     star: Star,
-    settings: Settings
+    settings: Settings,
+
+    miru: Tv,
+    asobu: Gamepad2
 } as const;

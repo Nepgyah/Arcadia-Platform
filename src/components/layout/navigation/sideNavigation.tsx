@@ -1,11 +1,11 @@
 import '@/styles/layout/navigation/_side-navigation.scss'
-import { URLItem } from '@/types/misc'
+import { UrlNode } from '@/types/misc'
 import Link from 'next/link'
 import LinkButton from '../../ui/button/linkButton'
 import { Avatar, Button, CloseButton, Drawer, Portal } from '@chakra-ui/react'
 import { UserCog } from 'lucide-react'
 
-export default function SideNavigation({urlSet}:{urlSet: URLItem[]}) {
+export default function SideNavigation({urlSet}:{urlSet: UrlNode[]}) {
 
     return (
         <div id="side-navigation">
@@ -17,12 +17,12 @@ export default function SideNavigation({urlSet}:{urlSet: URLItem[]}) {
            <div id='side-navigation__content'>
             <nav id='nav-links'>
                 {
-                    urlSet.map((node: URLItem, idx: number) => (
+                    urlSet.map((node: UrlNode, idx: number) => (
                         <LinkButton 
                             key={idx}
                             label={node.label}
                             href={node.href}
-                            Icon={node.icon}
+                            icon={node.icon}
                         />
                     ))
                 }

@@ -1,25 +1,20 @@
-import { URLItem } from "@/types/misc";
+import { UrlNode } from "@/types/misc";
 import { BookBookmark, GamepadIcon, Home, Tv } from "lucide-react";
 
-export const MainURL: URLItem[] = [
+export const MainURL: UrlNode[] = [
     {
         label: 'Home',
         href: '/',
-        icon: Home
+        icon: 'home'
     },
     {
         label: 'Miru',
         href: '/miru',
-        icon: Tv
+        icon: 'miru'
     },
     {
         label: 'Asobu',
         href: '/asobu',
-        icon: GamepadIcon
+        icon: 'asobu'
     },
-    // {
-    //     label: 'Yomu',
-    //     href: '/yomu',
-    //     icon: BookBookmark
-    // },
 ]
