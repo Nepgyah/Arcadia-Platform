@@ -8,6 +8,7 @@ import { Theme, useBreakpointValue, useMediaQuery } from "@chakra-ui/react";
 import MobileNavigation from "../layout/navigation/mobileNavigation";
 import SideNavigation from "../layout/navigation/sideNavigation";
 import TopNavigation from "../layout/navigation/topNavigation";
+import { QuickAccessProvider } from "@/providers/quickAccessProvider";
 
 
 export default function LayoutWrapper({children}:{children:React.ReactNode}) {
@@ -24,28 +25,30 @@ export default function LayoutWrapper({children}:{children:React.ReactNode}) {
 
     return (
         <Theme colorPalette={'arcadia'}>
-            {
-                isMobile ?
-                <div id="mobile-layout">
-                    <MobileNavigation urlSet={currentURLs} />
-                    <div id="page-content">
-                        {children}
-                    </div>
-                </div>
-                :
-
-                <div id="desktop-layout">
-                    <SideNavigation urlSet={currentURLs} />
-                    <div id="inner-layout">
-                        <TopNavigation />
+            <QuickAccessProvider>
+                {
+                    isMobile ?
+                    <div id="mobile-layout">
+                        <MobileNavigation urlSet={currentURLs} />
                         <div id="page-content">
-                            <div id="content-wrapper">
-                                {children}
+                            {children}
+                        </div>
+                    </div>
+                    :
+
+                    <div id="desktop-layout">
+                        <SideNavigation urlSet={currentURLs} />
+                        <div id="inner-layout">
+                            <TopNavigation />
+                            <div id="page-content">
+                                <div id="content-wrapper">
+                                    {children}
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            }
+                }
+            </QuickAccessProvider>
         </Theme>
     )
 }

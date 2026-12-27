@@ -2,7 +2,7 @@
 
 import LinkButton from "@/components/ui/button/linkButton";
 import "@/styles/layout/navigation/_mobile-navigation.scss";
-import { URLItem, UrlNode } from "@/types/misc";
+import { UrlNode } from "@/types/misc";
 import { Avatar, Button, CloseButton, Drawer, Portal, Theme } from "@chakra-ui/react";
 import Link from "next/link";
 import { useState } from "react";

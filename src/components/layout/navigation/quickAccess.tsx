@@ -1,6 +1,8 @@
 'use client';
 
+import LinkButton from "@/components/ui/button/linkButton";
 import { useQuickAccess } from "@/providers/quickAccessProvider";
+import { UrlNode } from "@/types/misc";
 
 export default function QuickAccess() {
 
@@ -15,7 +17,16 @@ export default function QuickAccess() {
                 <>
                     <p id="nav-quick-access__title">{title}</p>
                     <div id="nav-quick-access__links">
-
+                        {
+                            urls.map((node: UrlNode, idx: number) => (
+                                <LinkButton 
+                                    key={idx}
+                                    label={node.label}
+                                    href={node.href}
+                                    icon={node.icon}
+                                />
+                            ))
+                        }
                     </div>
                 </>
             }

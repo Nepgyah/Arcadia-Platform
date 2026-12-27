@@ -21,13 +21,24 @@
         justify-content: space-between;
     }
 
-    #nav-links {
+    &__link-container {
         display: flex;
         flex-direction: column;
         row-gap: .5rem;
         
         a {
             justify-content: start;
+        }
+    }
+    
+    #nav-quick-access {
+        margin-top: .5rem;
+        border-top: 1px solid $border-subtle;
+        padding-top: .5rem;
+        &__title {
+            color: $text-muted;
+            text-align: center;
+            font-size: $font-size-xs;
         }
     }
 

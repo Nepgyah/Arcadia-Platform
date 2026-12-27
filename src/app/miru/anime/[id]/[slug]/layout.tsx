@@ -14,6 +14,8 @@ import "@/styles/layout/_media-details.scss";
 import "@/styles/pages/miru/detail.scss";
 import NodeCard from "@/components/cards/media/nodeCard";
 import EmptyData from "@/components/data/emptyData";
+import { UrlNode } from "@/types/misc";
+import QuickAccessSetter from "@/components/quickAccessSetter";
 
 export default async function Layout(
     {
@@ -35,9 +37,17 @@ export default async function Layout(
     if (anime.franchise) {
         franchisePromise = GetFranchiseAction(anime.franchise.id)
     }
-
+    const MiruQuickAccess: UrlNode[] = [
+        {
+            label: 'Overview',
+            href: `/miru/anime/${anime.id}/${anime.slug}/overview`,
+            icon: 'info'
+        },
+    ]
     return (
         <div id="layout-anime-details" className="media-details page-spacing">
+            <QuickAccessSetter title="Quick Access" urls={MiruQuickAccess} />
+            
             <div id="header">
                 <div id="media-banner" className="has-mask arc-card">
                     <img src={anime?.bannerImageUrl} />

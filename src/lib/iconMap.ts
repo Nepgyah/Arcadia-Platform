@@ -7,6 +7,7 @@ export const iconMap = {
     star: Star,
     settings: Settings,
 
+    overview: Info,
     miru: Tv,
     asobu: Gamepad2
 } as const;
