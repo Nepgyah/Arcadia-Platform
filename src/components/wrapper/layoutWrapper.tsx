@@ -10,7 +10,7 @@ import MobileNavigation from "../layout/mobileNavigation";
 
 export default function LayoutWrapper({children}:{children:React.ReactNode}) {
 
-    const [isMobile] = useMediaQuery(["(max-width: 899px)"]);
+    const [isMobile] = useMediaQuery(["(max-width: 1200px)"]);
     const pathname = usePathname()
 
     const getURLs = () : URLItem[] => {
