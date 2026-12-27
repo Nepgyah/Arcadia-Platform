@@ -18,3 +18,11 @@ export const MainURL: UrlNode[] = [
         icon: 'asobu'
     },
 ]
+
+export const MiruUrls: UrlNode[] = [
+    {
+        label: 'Miru Home',
+        href: '/miru/home',
+        icon: 'miru'
+    },
+]

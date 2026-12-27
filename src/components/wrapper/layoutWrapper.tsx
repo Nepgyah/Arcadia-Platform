@@ -1,54 +1,25 @@
 'use client';
 
-import { usePathname } from "next/navigation";
-
-import { MainURL } from "@/lib/data/urls";
-import { UrlNode } from "@/types/misc";
-import { Theme, useBreakpointValue, useMediaQuery } from "@chakra-ui/react";
-import MobileNavigation from "../layout/navigation/mobileNavigation";
-import SideNavigation from "../layout/navigation/sideNavigation";
-import TopNavigation from "../layout/navigation/topNavigation";
+import { Suspense } from "react";
+import { Theme } from "@chakra-ui/react";
 import { QuickAccessProvider } from "@/providers/quickAccessProvider";
+import LayoutContent from "./layoutContent";
 
-
-export default function LayoutWrapper({children}:{children:React.ReactNode}) {
-
-    const [isMobile] = useMediaQuery(["(max-width: 1200px)"]);
-    const pathname = usePathname()
-
-    const getURLs = () : UrlNode[] => {
-        if (pathname.startsWith('/miru')) return []
-        else return MainURL
-    }
-
-    const currentURLs = getURLs()
+export default function LayoutWrapper({
+    children
+}: {
+    children: React.ReactNode
+}) {
 
     return (
-        <Theme colorPalette={'arcadia'}>
+        <Theme colorPalette="arcadia">
             <QuickAccessProvider>
-                {
-                    isMobile ?
-                    <div id="mobile-layout">
-                        <MobileNavigation urlSet={currentURLs} />
-                        <div id="page-content">
-                            {children}
-                        </div>
-                    </div>
-                    :
-
-                    <div id="desktop-layout">
-                        <SideNavigation urlSet={currentURLs} />
-                        <div id="inner-layout">
-                            <TopNavigation />
-                            <div id="page-content">
-                                <div id="content-wrapper">
-                                    {children}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                }
+                <Suspense fallback={null}>
+                    <LayoutContent>
+                        {children}
+                    </LayoutContent>
+                </Suspense>
             </QuickAccessProvider>
         </Theme>
-    )
+    );
 }
