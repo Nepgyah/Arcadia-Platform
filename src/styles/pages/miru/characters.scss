@@ -1,0 +1,20 @@
+@use '../../utils/variables' as *;
+@use '../../utils/breakpoints' as mixins;
+
+#page-anime-characters {
+    .container {
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+
+        @include mixins.breakpoint('lg') {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+         @include mixins.breakpoint('xl') {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+    }
+}

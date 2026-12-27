@@ -1,3 +1,33 @@
+@use '@/styles/utils/variables' as *;
+
 .base-character {
-    
+    display: grid;
+    grid-template-columns: 90px 1fr;
+
+    &__text {
+        padding: .5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    &__identity {
+        p {
+            &:first-of-type {
+                color: $text-primary;
+            }
+
+            &:last-child {
+                color: $text-subtle;
+                font-size: $font-size-xs;
+            }
+        }
+    }
+
+    &__voice-actor {
+        color: $text-primary;
+        span {
+            color: $text-subtle;
+        }
+    }
 }
