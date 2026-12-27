@@ -25,7 +25,7 @@ export default async function Page(
     }
     const anime = result.miru.anime
 
-     const episodes = await GetAnimeEpisodesAction(Number(id))
+    const episodes = await GetAnimeEpisodesAction(Number(id))
     const latestEpisode = episodes[episodes.length - 1]
     return (
         <div id="page-anime-detail" className="page-spacing">
