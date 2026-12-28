@@ -43,10 +43,15 @@ export default async function Layout(
             href: `/miru/anime/${anime.id}/${anime.slug}/overview`,
             icon: 'info'
         },
+        {
+            label: 'Characters',
+            href: `/miru/anime/${anime.id}/${anime.slug}/characters`,
+            icon: 'characters'
+        },
     ]
     return (
         <div id="layout-anime-details" className="media-details page-spacing">
-            <QuickAccessSetter title="Quick Access" urls={MiruQuickAccess} />
+            <QuickAccessSetter title={anime.title} urls={MiruQuickAccess} />
             
             <div id="header">
                 <div id="media-banner" className="has-mask arc-card">

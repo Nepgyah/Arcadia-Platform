@@ -1,5 +1,4 @@
 import { UrlNode } from "@/types/misc";
-import { BookBookmark, GamepadIcon, Home, Tv } from "lucide-react";
 
 export const MainURL: UrlNode[] = [
     {

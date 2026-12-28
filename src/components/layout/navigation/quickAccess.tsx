@@ -15,6 +15,7 @@ export default function QuickAccess() {
             {
                 urls.length > 0 &&
                 <>
+                    <p id="nav-quick-access__label">Quick Access</p>
                     <p id="nav-quick-access__title">{title}</p>
                     <div id="nav-quick-access__links">
                         {

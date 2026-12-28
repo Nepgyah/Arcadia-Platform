@@ -3,7 +3,7 @@ import "../character.scss"
 
 interface Props {
     character: Character,
-    voiceActor: VoiceActor,
+    voiceActor: VoiceActor | null,
     role: string
 }
 
@@ -20,7 +20,7 @@ export default function BaseCharacterCard(props: Props) {
                     <p>{props.role}</p>
                 </div>
                 <div className="base-character__voice-actor">
-                    <p><span>VA: </span>{props.voiceActor.fullName}</p>
+                    <p><span>VA: </span>{props.voiceActor?.fullName}</p>
                 </div>
             </div>
         </div>

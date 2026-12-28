@@ -17,7 +17,7 @@ export default function SideNavigation({urlSet}:{urlSet: UrlNode[]}) {
            </div>
            <div id='side-navigation__content'>
                 <nav id='side-navigation__links'>
-                    <div id='main-links' className='side-navigation__link-container'>
+                    <div id='side-navigation__link-container'>
                         {
                             urlSet.map((node: UrlNode, idx: number) => (
                                 <LinkButton 
