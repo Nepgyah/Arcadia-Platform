@@ -8,13 +8,22 @@
         flex-direction: column;
         row-gap: .25rem;
     }
+
     #header {
-        height: 250px;
-        display: grid;
-        grid-template-columns: 2fr 1fr;
-        column-gap: 1rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+
+        @include mixins.breakpoint('md') {
+            height: 250px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            column-gap: 1rem;
+        }
 
         #media-banner {
+            height: 250px;
+
             img {
                 height: 100%;
                 width: 100%;
@@ -42,14 +51,30 @@
     }
 
     #sub-header {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 1rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
 
         #stats {
+            display: flex;
+            flex-direction: column;
+            row-gap: 1rem;
+
+            @include mixins.breakpoint('sm') {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+        }
+        
+        @include mixins.breakpoint('lg') {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 1rem;
+            grid-template-columns: 1fr 2fr;
+            column-gap: 1rem;
+
+            #stats {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
         }
     }
 
@@ -62,8 +87,15 @@
     }
 
     #summary-latest {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+        display: flex;
+        flex-direction: column;
+        row-gap: 1rem;
+        
+        @include mixins.breakpoint('md') {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 1rem;
+        }
 
         #media-summary {
 
@@ -79,13 +111,28 @@
             display: grid;
             grid-template-columns: 225px 1fr;
             column-gap: 1rem;
-
         }
 
         #media-sidebar {
             display: flex;
             flex-direction: column;
             row-gap: 1rem;
+
+            @include mixins.breakpoint('sm') {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            @include mixins.breakpoint('lg') {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            @include mixins.breakpoint('lg') {
+                display: flex;
+                flex-direction: column;
+                row-gap: 1rem;
+            }
 
             #studios, #production {
                 color: $text-primary;
@@ -98,11 +145,13 @@
                 display: flex;
                 justify-content: center;
                 column-gap: 2rem;
-
+                overflow-y: auto;
+                
                 .icon-tab-button {
                     width: 200px;
                 }
             }
+
             #media-children {
                 margin-top: 1rem;
             }
