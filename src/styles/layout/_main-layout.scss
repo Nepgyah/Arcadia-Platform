@@ -33,8 +33,21 @@
     display: grid;
     grid-template-rows: $navbar-height minmax(0, 1fr);
 
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+
     #page-content {
         background-color: $surface-base;
         padding: 1rem;
+
+        min-width: 0;
+        min-height: 0;
+        width: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+
+        box-sizing: border-box;
     }
 }

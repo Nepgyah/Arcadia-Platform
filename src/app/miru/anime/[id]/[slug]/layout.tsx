@@ -14,6 +14,8 @@ import "@/styles/layout/_media-details.scss";
 import "@/styles/pages/miru/detail.scss";
 import NodeCard from "@/components/cards/media/nodeCard";
 import EmptyData from "@/components/data/emptyData";
+import { UrlNode } from "@/types/misc";
+import QuickAccessSetter from "@/components/quickAccessSetter";
 
 export default async function Layout(
     {
@@ -35,9 +37,22 @@ export default async function Layout(
     if (anime.franchise) {
         franchisePromise = GetFranchiseAction(anime.franchise.id)
     }
-
+    const MiruQuickAccess: UrlNode[] = [
+        {
+            label: 'Overview',
+            href: `/miru/anime/${anime.id}/${anime.slug}/overview`,
+            icon: 'info'
+        },
+        {
+            label: 'Characters',
+            href: `/miru/anime/${anime.id}/${anime.slug}/characters`,
+            icon: 'characters'
+        },
+    ]
     return (
         <div id="layout-anime-details" className="media-details page-spacing">
+            <QuickAccessSetter title={anime.title} urls={MiruQuickAccess} />
+            
             <div id="header">
                 <div id="media-banner" className="has-mask arc-card">
                     <img src={anime?.bannerImageUrl} />
@@ -97,7 +112,7 @@ export default async function Layout(
                         <div className="media-details__list">
                             {
                                 anime.producer.map((producer: Company) => (
-                                    <p key={producer.slug}>{producer.name}</p>
+                                    <p key={producer.id}>{producer.name}</p>
                                 ))
                             }
                         </div>
@@ -107,7 +122,7 @@ export default async function Layout(
                         <div className="media-details__list">
                             {
                                 anime.studio.map((studio: Company) => (
-                                    <p key={studio.slug}>{studio.name}</p>
+                                    <p key={studio.id}>{studio.name}</p>
                                 ))
                             }
                         </div>

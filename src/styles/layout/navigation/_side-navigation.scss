@@ -21,13 +21,45 @@
         justify-content: space-between;
     }
 
-    #nav-links {
+    &__link-container {
         display: flex;
         flex-direction: column;
         row-gap: .5rem;
-        
+
         a {
             justify-content: start;
+        }
+    }
+    
+    #nav-quick-access {
+        margin-top: .5rem;
+        border-top: 1px solid $border-subtle;
+        padding-top: .5rem;
+
+        &__label {
+            color: $text-muted;
+            text-align: center;
+        }
+
+        &__title {
+            color: $text-faded;
+            text-align: center;
+            font-size: $font-size-xs;
+            width: 181px;               /* Or a fixed width / max-width (e.g., 250px) */
+            white-space: nowrap;       /* Prevents text from wrapping to a new line */
+            overflow: hidden;          /* Hides the overflowing text */
+            text-overflow: ellipsis;
+            margin-bottom: .5rem;
+        }
+
+        &__links {
+            display: flex;
+            flex-direction: column;
+            row-gap: .5rem;
+
+            a {
+                justify-content: start;
+            }
         }
     }
 

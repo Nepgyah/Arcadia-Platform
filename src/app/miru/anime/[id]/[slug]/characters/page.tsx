@@ -20,7 +20,7 @@ export default async function Page(
                 {
                     characters.map((node: MediaCharacter) => (
                         <BaseCharacterCard
-                            key={node.character.fullName}
+                            key={node.character.id}
                             character={node.character}
                             voiceActor={node.jaVoiceActor}
                             role={String(node.role)}

@@ -1,4 +1,5 @@
 @use '../../utils/variables' as *;
+@use '../../utils/breakpoints' as mixins;
 
 #layout-anime-details {
 
@@ -37,18 +38,24 @@
 
     #page-anime-detail {
         #summary-latest {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-
             .section-card {
                 height: 100%;
             }
         }
         #anime-flow-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr; 
-            gap: 1rem;
+            display: flex;
+            flex-direction: column;
+            row-gap: 1rem;
+
+            @include mixins.breakpoint('md') {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            @include mixins.breakpoint('2xl') {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
         }
     }
 }
