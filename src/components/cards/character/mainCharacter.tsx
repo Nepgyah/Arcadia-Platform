@@ -1,7 +1,8 @@
 import { Character, MediaCharacter, VoiceActor } from "@/types/base"
 
 
-import "@/styles/components/cards/character/_mc-card.scss";
+import "./character.scss";
+
 import { Avatar } from "@chakra-ui/react";
 import { Cake, Heart } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
