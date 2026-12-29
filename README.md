@@ -15,16 +15,16 @@ Arcadia, the ultimate Otaku platform.
 Track, explore, rate of your favorite anime, games, manga and more.   
 No need for managing multiple accounts, do it all on the Arcadia Platform.
 
-## 🌐 Live Demo
+## Live Demo
 Check it out here: https://arcadia-platform.vercel.app
 
-## 📸 Screenshots
+## Screenshots
 
 Screenshots will be added later
 
 ![Homepage](./public/screenshots/homepage.png)
 
-## ✨ Features
+## Features
 
 - Responsive design from slim mobile, mini tablets, to widescreens and everything in between
 - API integration into the Arcadia API
@@ -43,7 +43,7 @@ Screenshots will be added later
 | Package Manager | npm |
 | Deployment | Vercel |
 
-## 📋 Prerequisites
+## Prerequisites
 
 Before running the project, ensure you have:
 
@@ -51,7 +51,7 @@ Before running the project, ensure you have:
 - npm
 - Git
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1. Clone the repository
 
@@ -111,7 +111,7 @@ Open:
 
 http://localhost:3000
 
-## 📜 Available Scripts
+## Available Scripts
 
 | Command | Description |
 |---------|-------------|
@@ -161,7 +161,7 @@ npm run test
 
 Only include this command if the script is configured.
 
-## 🌿 Git Workflow
+## Git Workflow
 
 Suggested branch naming conventions:
 
@@ -176,7 +176,7 @@ Example:
 git checkout -b feature/user-profile
 ```
 
-## 📚 Additional Documentation
+## Additional Documentation
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Chakra UI](https://chakra-ui.com/docs/get-started/installation)
@@ -188,6 +188,6 @@ For building out Arcadia, AI usage is kept to a **minimum**, mainly used to help
 All the code written as well as the solution methodologies are written by me and if needed, optimized by AI.  
 Though there is a push to be fully dependent on AI for code generation, I do indeed actually enjoy coding and problem solving with my own brain.
 
-## 👥 Maintainers
+## Maintainers
 
 Maintained by D2X.
