@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Theme } from "@chakra-ui/react";
 import { QuickAccessProvider } from "@/providers/quickAccessProvider";
 import LayoutContent from "./layoutContent";
+import { BackgroundProvider } from "@/providers/backgroundProvider";
 
 export default function LayoutWrapper({
     children
@@ -15,9 +16,11 @@ export default function LayoutWrapper({
         <Theme colorPalette="arcadia">
             <QuickAccessProvider>
                 <Suspense fallback={null}>
-                    <LayoutContent>
-                        {children}
-                    </LayoutContent>
+                    <BackgroundProvider>
+                        <LayoutContent>
+                            {children}
+                        </LayoutContent>
+                    </BackgroundProvider>
                 </Suspense>
             </QuickAccessProvider>
         </Theme>

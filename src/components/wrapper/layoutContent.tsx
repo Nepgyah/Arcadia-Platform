@@ -9,6 +9,7 @@ import { UrlNode } from "@/types/misc";
 import MobileNavigation from "../layout/navigation/mobileNavigation";
 import SideNavigation from "../layout/navigation/sideNavigation";
 import TopNavigation from "../layout/navigation/topNavigation";
+import PageContentBackground from "../backgroundImage";
 
 export default function LayoutContent({ children }: { children: React.ReactNode }) {
 
@@ -38,6 +39,7 @@ export default function LayoutContent({ children }: { children: React.ReactNode 
                     <div id="inner-layout">
                         <TopNavigation />
                         <div id="page-content">
+                            <PageContentBackground />
                             <div id="content-wrapper">
                                 {children}
                             </div>
