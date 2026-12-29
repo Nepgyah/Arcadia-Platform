@@ -37,11 +37,13 @@ $main-card-color: $surface-card;
 .mc-card {
     background-color: $surface-card;
     display: grid;
-    grid-template-rows: 100px 1fr;
+    grid-template-rows: 200px 1fr;
 
     &__avatar {
         img {
             height: 100%;
+            width: 100%;
+            object-fit: cover;
         }
     }
 
@@ -123,14 +125,6 @@ $main-card-color: $surface-card;
     @include mixins.breakpoint('desktop') {
         grid-template-rows: none;
         grid-template-columns: 140px minmax(0, 1fr);
-    
-        &__avatar {
-            img {
-                height: 100%;
-                width: 100%;
-                object-fit: cover;
-            }
-        }
     
         &__text { 
             display: flex;
