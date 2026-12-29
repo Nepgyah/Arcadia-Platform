@@ -143,12 +143,12 @@ Arcadia app based features (ie: Miru, Yomu, Asobu, etc) as well as general featu
 
 Depending on complexity, states are handled through the normal provider/context or the zustand library
 
-## 🔌 API Integration
+## API Integration
 
 Arcadia operates on a BFF (backend for frontend) methodology to communicate with the Arcadia API.  
 Centralizing cookies as well as utilizing proxy was the main reasons behind this decision.
 
-## 🧪 Testing
+## Testing
 
 Testing will be added later, but plans include utilizing cypress for end to end testing.  
 A linter will also be implemented to maintain code quality.  
