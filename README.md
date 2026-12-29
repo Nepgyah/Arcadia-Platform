@@ -123,7 +123,7 @@ http://localhost:3000
 
 Scripts must match those defined in package.json.
 
-## 🏗 Architecture
+## Architecture
 
 Arcadia follows a feature based architecture
 
@@ -182,7 +182,7 @@ git checkout -b feature/user-profile
 - [Chakra UI](https://chakra-ui.com/docs/get-started/installation)
 - [SASS](https://sass-lang.com/documentation/)
 
-## ai-usage-disclosure
+## AI Usage Disclosure
 
 For building out Arcadia, AI usage is kept to a **minimum**, mainly used to help debugging and refactoring the code base.  
 All the code written as well as the solution methodologies are written by me and if needed, optimized by AI.  
