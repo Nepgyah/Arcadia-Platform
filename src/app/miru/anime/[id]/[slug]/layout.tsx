@@ -2,7 +2,7 @@ import { notFound } from "next/navigation"
 import { GetAnimeAction, GetAnimeEpisodesAction } from "./action"
 
 import IconTabButton, { IconTabButtonProps } from "@/components/ui/button/iconTabButton";
-import { BarChart3, Info, Tv2, Users } from "lucide-react";
+import { BarChart3, Info, Users } from "lucide-react";
 import GetFranchiseAction from "@/actions/franchise/getFranchiseAction";
 import SectionHeader from "@/components/layout/sectionHeader";
 import StatCard from "@/components/cards/StatCard/StatCard";
@@ -10,13 +10,13 @@ import FranchiseCard from "@/components/cards/FranchiseCard/FranchiseCard";
 import StatText from "@/components/data/StatText/StatText";
 import { Company } from "@/types/base";
 
-import "@/styles/layout/_media-details.scss";
-import "@/styles/pages/miru/detail.scss";
-import NodeCard from "@/components/cards/media/nodeCard";
-import EmptyData from "@/components/data/emptyData";
 import { UrlNode } from "@/types/misc";
 import QuickAccessSetter from "@/components/quickAccessSetter";
 import { getTranslations } from "next-intl/server";
+import { BackgroundSetter } from "@/components/backgroundImage";
+
+import "@/styles/layout/_media-details.scss";
+import "@/styles/pages/miru/detail.scss";
 
 export default async function Layout(
     {
@@ -51,10 +51,11 @@ export default async function Layout(
             icon: 'characters'
         },
     ]
+
     return (
         <div id="layout-anime-details" className="media-details page-spacing">
             <QuickAccessSetter title={anime.title} urls={MiruQuickAccess} />
-            
+            <BackgroundSetter src={anime.bgImageUrl != null ? anime.bgImageUrl : ''} />
             <div id="header">
                 <div id="media-banner" className="has-mask arc-card">
                     <img src={anime?.bannerImageUrl} />
