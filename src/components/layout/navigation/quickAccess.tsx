@@ -3,8 +3,10 @@
 import LinkButton from "@/components/ui/button/linkButton";
 import { useQuickAccess } from "@/providers/quickAccessProvider";
 import { UrlNode } from "@/types/misc";
+import { useTranslations } from "next-intl";
 
 export default function QuickAccess() {
+    const t = useTranslations()
 
     const {
         title,
@@ -15,7 +17,7 @@ export default function QuickAccess() {
             {
                 urls.length > 0 &&
                 <>
-                    <p id="nav-quick-access__label">Quick Access</p>
+                    <p id="nav-quick-access__label">{t('nav.quick_access')}</p>
                     <p id="nav-quick-access__title">{title}</p>
                     <div id="nav-quick-access__links">
                         {

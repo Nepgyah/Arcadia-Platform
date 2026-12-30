@@ -7,7 +7,8 @@
         }
     },
     "nav": {
-        "home": "ホーム"
+        "home": "ホーム",
+        "quick_access": "クイックアクセス"
     },
      "data": {
         "n/a": "該当なし",
@@ -26,6 +27,7 @@
                 "full": "日本語"
             }
         },
+        "favorited": "お気に入り数",
         "start_date": "開始日",
         "end_date": "終了日",
         "last_updated": "最終更新日"
@@ -47,7 +49,9 @@
         "rating": "評価",
         "description": "作品紹介",
         "score": "スコア",
-        "popularity": "人気度"
+        "popularity": "人気度",
+        "prequel": "前日譚",
+        "sequel": "続編"
     },
     "ui": {
         "see_more": "もっと見る"
