@@ -7,6 +7,7 @@ import { GetFranchiseResponse } from "@/actions/franchise/getFranchiseAction";
 import { use } from "react";
 import { Tooltip } from "@/components/ui/tooltip";
 import { SNSIcon } from "@/components/ui/SNSIcon";
+import { useTranslations } from "next-intl";
 
 
 export default function FranchiseCard(
@@ -16,11 +17,13 @@ export default function FranchiseCard(
         franchisePromise : Promise<GetFranchiseResponse> | null
     }
 ) {
+    const t = useTranslations()
+    
+    if (!franchisePromise) {
 
-     if (!franchisePromise) {
         return (
             <div className="franchise-card arc-card">
-                <EmptyData icon={Building} title="No Franchise Found" />
+                <EmptyData icon={Building} title={t('media.no_franchise')} />
             </div>
         );
     }

@@ -6,25 +6,27 @@ import BasicMediaCardLoading from "@/components/cards/media/basicMediaCard/loadi
 import SectionHeader from "@/components/layout/sectionHeader";
 
 import '@/styles/pages/home.scss'
-import { Theme } from "@chakra-ui/react";
+import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 export default async function Page() {
 
   const animeListPromise = fetchAnimesAction();
   const gameListPromise = fetchGamesAction()
-  
+  const t = await getTranslations();
+
   return (
     <div id="page-home" className="page-content">
       <GreetingBackground />
       <Suspense fallback={<MediaRowLoading />}>
         <div id="animes">
-          <SectionHeader title="Miru Animes" link={{ href: '/asobu/', text: 'See More'}} />
+          <SectionHeader title={t('miru.title')} link={{ href: '/asobu/', text: t('ui.see_more')}} />
           <MediaRow actionPromise={animeListPromise} app="miru"/>
         </div>
       </Suspense>
       <Suspense fallback={<MediaRowLoading />}>
           <div id="games">
-            <SectionHeader title="Asobu Games" link={{ href: '/asobu/', text: 'See More'}} />
+            <SectionHeader title={t('asobu.title')}link={{ href: '/asobu/', text: t('ui.see_more')}} />
             <MediaRow actionPromise={gameListPromise} app="asobu" />
           </div>
       </Suspense>
@@ -46,13 +48,14 @@ function MediaRowLoading() {
 
 function GreetingBackground() {
   const time = new Date().getHours()
-
+  const t = useTranslations('feedback.time')
+  
   let message = '';
 
   if (time >= 0 && time < 12) {
-        message = "今日もいい天気ですね"
+        message = t('morning')
     } else {
-        message = "お疲れ様です!"
+        message = t('evening')
     }
     return (
       <div id="greeting-image" className="arc-card has-mask">

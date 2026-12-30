@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import LayoutWrapper from "@/components/wrapper/layoutWrapper";
 
 import '@/styles/_main.scss';
+import { NextIntlClientProvider } from "next-intl";
 
 export const metadata: Metadata = {
     title: 'Arcadia',
@@ -21,12 +22,14 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Provider>
-          <Toaster />
-          <LayoutWrapper>
-            {children}
-          </LayoutWrapper>
-        </Provider>
+        <NextIntlClientProvider>
+          <Provider>
+            <Toaster />
+            <LayoutWrapper>
+              {children}
+            </LayoutWrapper>
+          </Provider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

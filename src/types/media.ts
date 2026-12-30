@@ -3,6 +3,7 @@ import { Franchise } from "./base";
 export interface Media {
     id: number,
     title: string,
+    titleNative: string,
     score: number,
     users: number,
     franchise: Franchise | null,

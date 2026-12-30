@@ -1,0 +1,61 @@
+{
+    "feedback": {
+        "time": {
+            "morning": "Welcome to Arcadia!",
+            "evening": "Good Evening!"
+        }
+    },
+    "nav": {
+        "home": "Home"
+    },
+    "data": {
+        "n/a": "N/A",
+        "rank": {
+            "arcadia": "Arcadia Rank",
+            "anilist": "Anilist Rank",
+            "mal": "MyAnimeList Rank"
+        },
+        "lang": {
+            "en": {
+                "short": "EN",
+                "full": "English"
+            },
+            "ja": {
+                "short": "JA",
+                "full": "Japanese"
+            }
+        },
+        "start_date": "Start Date",
+        "end_date": "End Date",
+        "last_updated": "Last Updated"
+    },
+    "talent": {
+        "birthday": "Birthday"
+    },
+    "media": {
+        "no_franchise": "No Franchise Found",
+        "overview": "Overview",
+        "characters": "Characters",
+        "stats": "Stats",
+        "metadata": "Metadata",
+        "studios": "Studios",
+        "production": "Production",
+        "main_characters": "Main Characters",
+        "type": "Type",
+        "season": "Season",
+        "rating": "Rating",
+        "description": "Description"
+    },
+    "ui": {
+        "see_more": "See More"
+    },
+    "miru": {
+        "title": "Miru",
+        "miru_home": "Miru Home",
+        "no_episodes": "No episodes found",
+        "anime_flow": "Anime Flow"
+    },
+    "asobu": {
+        "title": "Asobu"
+    }
+}

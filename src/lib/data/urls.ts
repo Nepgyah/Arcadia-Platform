@@ -2,17 +2,17 @@ import { UrlNode } from "@/types/misc";
 
 export const MainURL: UrlNode[] = [
     {
-        label: 'Home',
+        label: 'nav.home',
         href: '/',
         icon: 'home'
     },
     {
-        label: 'Miru',
+        label: 'miru.title',
         href: '/miru',
         icon: 'miru'
     },
     {
-        label: 'Asobu',
+        label: 'asobu.title',
         href: '/asobu',
         icon: 'asobu'
     },
@@ -20,7 +20,7 @@ export const MainURL: UrlNode[] = [
 
 export const MiruUrls: UrlNode[] = [
     {
-        label: 'Miru Home',
+        label: 'miru.home',
         href: '/miru/home',
         icon: 'miru'
     },

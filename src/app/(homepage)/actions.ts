@@ -28,6 +28,7 @@ export async function fetchAnimesAction() {
                 results {
                     id,
                     title,
+                    titleNative,
                     slug,
                     coverImageUrl,
                     score

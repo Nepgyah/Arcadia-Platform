@@ -1,12 +1,15 @@
-import '@/styles/layout/navigation/_side-navigation.scss'
 import { UrlNode } from '@/types/misc'
 import Link from 'next/link'
 import LinkButton from '../../ui/button/linkButton'
 import { Avatar, Button, CloseButton, Drawer, Portal } from '@chakra-ui/react'
 import { UserCog } from 'lucide-react'
 import QuickAccess from './quickAccess'
+import '@/styles/layout/navigation/_side-navigation.scss'
+import { useTranslations } from 'next-intl'
 
 export default function SideNavigation({urlSet}:{urlSet: UrlNode[]}) {
+
+    const t = useTranslations();
 
     return (
         <div id="side-navigation">
@@ -22,7 +25,7 @@ export default function SideNavigation({urlSet}:{urlSet: UrlNode[]}) {
                             urlSet.map((node: UrlNode, idx: number) => (
                                 <LinkButton 
                                     key={idx}
-                                    label={node.label}
+                                    label={t(node.label)}
                                     href={node.href}
                                     icon={node.icon}
                                 />
@@ -31,7 +34,7 @@ export default function SideNavigation({urlSet}:{urlSet: UrlNode[]}) {
                     </div>
                     <QuickAccess />
                 </nav>
-                <footer id='profile-access'>
+                {/* <footer id='profile-access'>
                     <Avatar.Root>
                         <Avatar.Fallback />
                         <Avatar.Image src={'/profile-pictures/default.jpg'} />
@@ -41,7 +44,7 @@ export default function SideNavigation({urlSet}:{urlSet: UrlNode[]}) {
                         <UserCog />
                         Profile
                     </Button>
-                </footer>
+                </footer> */}
            </div>
         </div>
     )

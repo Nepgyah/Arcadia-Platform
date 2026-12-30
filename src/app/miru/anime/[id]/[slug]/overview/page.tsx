@@ -9,6 +9,7 @@ import RelationMediaCard from "@/components/cards/media/relationMediaCard"
 import { Anime } from "@/types/miru"
 import NodeCard from "@/components/cards/media/nodeCard"
 import EmptyData from "@/components/data/emptyData"
+import { getTranslations } from "next-intl/server"
 
 export default async function Page(
     {
@@ -18,6 +19,8 @@ export default async function Page(
     }
 ) {
     const { id, slug } = await params
+    const t = await getTranslations()
+
     const characters = await GetAnimeCharactersAction(Number(id))
     const result = await GetAnimeAction(Number(id))
     if (!result) {
@@ -32,8 +35,7 @@ export default async function Page(
             <div id="summary-latest">
                 <div id="media-summary">
                     <SectionCard
-                        title="Description"
-                        description="exmaple"
+                        title={t('media.description')}
                         icon={Quote}
                         height={200}
                     >
@@ -53,20 +55,20 @@ export default async function Page(
                             <div className="arc-card">
                                 <EmptyData 
                                     icon={Tv2}
-                                    title="No episodes yet"
+                                    title={t('miru.no_episodes')}
                                 />
                             </div>
                     }
                 </div>
             </div>
             <div id="relations">
-                <SectionHeader title="Anime Flow" />
+                <SectionHeader title={t('miru.anime_flow')} />
                 <div id="anime-flow-container">
                     {
                         anime.prequel && 
                         <RelationMediaCard 
                             media={anime.prequel} 
-                            relation="Prequel"
+                            relation={t('media.prequel')}
                             link={`/miru/anime/${anime.id}/${anime.slug}`}
                         />
                     }
@@ -75,7 +77,7 @@ export default async function Page(
                             <RelationMediaCard 
                                 key={anime.id} 
                                 media={anime} 
-                                relation="Sequel"
+                                relation={t('media.sequel')}
                                 link={`/miru/anime/${anime.id}/${anime.slug}`}
                             />
                         ))
@@ -83,7 +85,7 @@ export default async function Page(
                 </div>
             </div>
             <div id="main-characters">
-                <SectionHeader title="Main Characters" />
+                <SectionHeader title={t('media.main_characters')} />
                 <div className="container">
                     {
                         characters.filter((node) => node.role == 'Main').map((node: MediaCharacter, idx: number) => (

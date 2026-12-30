@@ -6,8 +6,10 @@ import "./character.scss";
 import { Avatar } from "@chakra-ui/react";
 import { Cake, Heart } from "lucide-react";
 import { Tooltip } from "@/components/ui/tooltip";
+import { useTranslations } from "next-intl";
 
 export default function MainCharacterCard(props: MediaCharacter) {
+    const t = useTranslations()
 
     return (
         <div className="mc-card arc-card">
@@ -25,15 +27,15 @@ export default function MainCharacterCard(props: MediaCharacter) {
                             <div className="mc-card-detail">
                                 <Cake/>
                                 <div className="mc-card-detail__text">
-                                    <p>Birthday</p>
-                                    <p>TBA</p>
+                                    <p>{t('talent.birthday')}</p>
+                                    <p>{t('data.n/a')}</p>
                                 </div>
                             </div>
                             <div className="mc-card-detail">
                                 <Heart/>
                                 <div className="mc-card-detail__text">
-                                    <p>Favorites</p>
-                                    <p>TBA</p>
+                                    <p>{t('data.favorited')}</p>
+                                    <p>{t('data.n/a')}</p>
                                 </div>
                             </div>
                         </div>
@@ -44,10 +46,10 @@ export default function MainCharacterCard(props: MediaCharacter) {
                 </div>
                 <div className="mc-card__voice-actors">
                     {
-                        props.jaVoiceActor && <VoiceActorContent voiceActor={props.jaVoiceActor} lang="JP" />
+                        props.jaVoiceActor && <VoiceActorContent voiceActor={props.jaVoiceActor} lang={t('data.lang.ja.short')} />
                     }
                      {
-                        props.enVoiceActor && <VoiceActorContent voiceActor={props.enVoiceActor} lang="EN" />
+                        props.enVoiceActor && <VoiceActorContent voiceActor={props.enVoiceActor} lang={t('data.lang.en.short')} />
                     }
                 </div>
             </div>
