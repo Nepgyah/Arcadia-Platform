@@ -7,6 +7,7 @@ import SectionHeader from "@/components/layout/sectionHeader";
 
 import '@/styles/pages/home.scss'
 import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
 
 export default async function Page() {
 
@@ -47,13 +48,14 @@ function MediaRowLoading() {
 
 function GreetingBackground() {
   const time = new Date().getHours()
-
+  const t = useTranslations('feedback.time')
+  
   let message = '';
 
   if (time >= 0 && time < 12) {
-        message = "今日もいい天気ですね"
+        message = t('morning')
     } else {
-        message = "お疲れ様です!"
+        message = t('evening')
     }
     return (
       <div id="greeting-image" className="arc-card has-mask">

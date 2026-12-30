@@ -1,9 +1,15 @@
 {
     "feedback": {
-
+        "time": {
+            "morning": "Welcome to Arcadia!",
+            "evening": "Good Evening!"
+        }
+    },
+    "nav": {
+        "home": "Home"
     },
     "ui": {
-        
+        "see_more": "See More"
     },
     "miru": {
         "title": "Miru"
