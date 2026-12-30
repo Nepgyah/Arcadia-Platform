@@ -20,13 +20,13 @@ export default async function Page() {
       <GreetingBackground />
       <Suspense fallback={<MediaRowLoading />}>
         <div id="animes">
-          <SectionHeader title={t('miru.title')} link={{ href: '/asobu/', text: 'See More'}} />
+          <SectionHeader title={t('miru.title')} link={{ href: '/asobu/', text: t('ui.see_more')}} />
           <MediaRow actionPromise={animeListPromise} app="miru"/>
         </div>
       </Suspense>
       <Suspense fallback={<MediaRowLoading />}>
           <div id="games">
-            <SectionHeader title={t('asobu.title')}link={{ href: '/asobu/', text: 'See More'}} />
+            <SectionHeader title={t('asobu.title')}link={{ href: '/asobu/', text: t('ui.see_more')}} />
             <MediaRow actionPromise={gameListPromise} app="asobu" />
           </div>
       </Suspense>

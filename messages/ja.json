@@ -6,15 +6,15 @@
         }
     },
     "nav": {
-        "home": "Home"
+        "home": "ホーム"
     },
     "ui": {
-        "see_more": "See More"
+        "see_more": "もっと見る"
     },
     "miru": {
-        "title": "Miru"
+        "title": "ミル"
     },
     "asobu": {
-        "title": "Asobu"
+        "title": "アソブ"
     }
 }
