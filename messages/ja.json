@@ -1,5 +1,6 @@
 {
     "feedback": {
+        "not_implemented": "実装予定",
         "time": {
             "morning": "今日もいい天気ですね",
             "evening": "お疲れ様です!"
@@ -8,11 +9,54 @@
     "nav": {
         "home": "ホーム"
     },
+     "data": {
+        "n/a": "該当なし",
+        "rank": {
+            "arcadia": "Arcadia順位",
+            "anilist": "AniList順位",
+            "mal": "MyAnimeList順位"
+        },
+        "lang": {
+            "en": {
+                "short": "英語",
+                "full": "英語"
+            },
+            "ja": {
+                "short": "日本語",
+                "full": "日本語"
+            }
+        },
+        "start_date": "開始日",
+        "end_date": "終了日",
+        "last_updated": "最終更新日"
+    },
+    "talent": {
+        "birthday": "誕生日"
+    },
+    "media": {
+        "no_franchise": "関連シリーズが見つかりません",
+        "overview": "概要",
+        "characters": "キャラクター",
+        "stats": "統計",
+        "metadata": "メタデータ",
+        "studios": "スタジオ",
+        "production": "制作情報",
+        "main_characters": "主要キャラクター",
+        "type": "種類",
+        "season": "シーズン",
+        "rating": "評価",
+        "description": "作品紹介",
+        "score": "スコア",
+        "popularity": "人気度"
+    },
     "ui": {
         "see_more": "もっと見る"
     },
     "miru": {
-        "title": "ミル"
+        "title": "ミル",
+        "home": "ミルホーム",
+        "no_episodes": "エピソードが見つかりません",
+        "anime_flow": "アニメの流れ"
     },
     "asobu": {
         "title": "アソブ"

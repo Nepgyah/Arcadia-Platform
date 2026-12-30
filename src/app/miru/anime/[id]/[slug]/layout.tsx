@@ -16,6 +16,7 @@ import NodeCard from "@/components/cards/media/nodeCard";
 import EmptyData from "@/components/data/emptyData";
 import { UrlNode } from "@/types/misc";
 import QuickAccessSetter from "@/components/quickAccessSetter";
+import { getTranslations } from "next-intl/server";
 
 export default async function Layout(
     {
@@ -27,10 +28,11 @@ export default async function Layout(
 ) {
     const { id, slug } = await params
     const result = await GetAnimeAction(Number(id))
-
+    
     if (!result) {
         notFound()
     }
+    const t = await getTranslations()
     const anime = result.miru.anime
 
     let franchisePromise = null
@@ -39,12 +41,12 @@ export default async function Layout(
     }
     const MiruQuickAccess: UrlNode[] = [
         {
-            label: 'Overview',
+            label: t('media.overview'),
             href: `/miru/anime/${anime.id}/${anime.slug}/overview`,
             icon: 'info'
         },
         {
-            label: 'Characters',
+            label: t('media.characters'),
             href: `/miru/anime/${anime.id}/${anime.slug}/characters`,
             icon: 'characters'
         },
@@ -68,29 +70,29 @@ export default async function Layout(
             </div>
             <div id="sub-header">
                 <div id="quick-controls" className="arc-card">
-                   Quick Controls TBA
+                   {t('feedback.not_implemented')}
                 </div>
                 <div id="stats">
                     <StatCard 
-                        label="Arcadia Rankings"
-                        value={`Users: ${anime.users}\nRating: ${anime.rating}`}
+                        label={t('data.rank.arcadia')}
+                        value={`Users: ${t('data.n/a')}\nRating: ${t('data.n/a')}`}
                         icon={<Users />}
                         opacity={.25}
-                        notes="Last Updated: TBD"
+                        notes={`${t('data.last_updated')}: ${t('data.n/a')}`}
                     />
                     <StatCard 
-                        label="Anilist Rankings"
-                        value={anime.anilistData ? `Score: ${anime.anilistData.rankScore}\nPopularity: ${anime.anilistData.rankPopular}`: 'No rank found'}
+                        label={t('data.rank.anilist')}
+                        value={anime.anilistData ? `${t('media.score')}: ${anime.anilistData.rankScore}\n${t('media.popularity')}: ${anime.anilistData.rankPopular}`: 'No rank found'}
                         icon={<img src={'/assets/partner-logos/anilist-logo.svg'} />}
                         opacity={.5}
-                        notes="Last Updated: TBD"
+                        notes={`${t('data.last_updated')}: ${t('data.n/a')}`}
                     />
                     <StatCard 
-                        label="MAL Rankings"
-                        value={anime.malData ? `Score: ${anime.malData?.rankScore}\nPopularity: ${anime.malData?.rankPopular}` : 'No rank found'}
+                        label={t('data.rank.mal')}
+                        value={anime.malData ? `${t('media.score')} ${anime.malData?.rankScore}\n${t('media.popularity')}: ${anime.malData?.rankPopular}` : 'No rank found'}
                         icon={<img src={'/assets/partner-logos/mal-logo.svg'} />}
                         opacity={.5}
-                        notes="Last Updated: TBD"
+                        notes={`${t('data.last_updated')}: ${t('data.n/a')}`}
                     />
                 </div>
             </div>
@@ -98,17 +100,17 @@ export default async function Layout(
 
                 <div id="media-sidebar">
                     <div id="misc-information">
-                        <SectionHeader title="Metadata" />
+                        <SectionHeader title={t('media.metadata')}  />
                         <div className="media-details__list">
-                            <StatText label="Type" value={anime.type} />
-                            <StatText label="Season" value={anime.season} />
-                            <StatText label="Rating" value={anime.rating} />
-                            <StatText label="Start Date" value={anime.airingStartDate} />
-                            <StatText label="End Date" value={anime.airingEndDate} />
+                            <StatText label={t('media.type')} value={anime.type} />
+                            <StatText label={t('media.season')} value={anime.season} />
+                            <StatText label={t('media.rating')} value={anime.rating} />
+                            <StatText label={t('data.start_date')} value={anime.airingStartDate} />
+                            <StatText label={t('data.end_date')} value={anime.airingEndDate} />
                         </div>
                     </div>
                     <div id="production">
-                        <SectionHeader title="Production" />
+                        <SectionHeader title={t('media.production')}  />
                         <div className="media-details__list">
                             {
                                 anime.producer.map((producer: Company) => (
@@ -118,7 +120,7 @@ export default async function Layout(
                         </div>
                     </div>
                     <div id="studios">
-                        <SectionHeader title="Studios" />
+                        <SectionHeader title={t('media.studios')} />
                         <div className="media-details__list">
                             {
                                 anime.studio.map((studio: Company) => (
@@ -135,7 +137,7 @@ export default async function Layout(
                                 <IconTabButton 
                                     key={link.label}
                                     app="miru"
-                                    label={link.label}
+                                    label={t(`media.${link.label}`)}
                                     href={`/miru/anime/${anime?.id}/${anime?.slug}/${link.href}`}
                                     icon={link.icon}
                                 />
@@ -154,17 +156,17 @@ export default async function Layout(
 
 const animeDetailLinks: Omit<IconTabButtonProps, 'app'>[] = [
     {
-        label: 'Overview',
+        label: 'overview',
         href: 'overview',
         icon: <Info />
     },
     {
-        label: 'Characters',
+        label: 'characters',
         href: 'characters',
         icon: <Users />
     },
     {
-        label: 'Stats',
+        label: 'stats',
         href: 'stats',
         icon: <BarChart3 />
     }
