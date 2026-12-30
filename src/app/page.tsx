@@ -6,25 +6,26 @@ import BasicMediaCardLoading from "@/components/cards/media/basicMediaCard/loadi
 import SectionHeader from "@/components/layout/sectionHeader";
 
 import '@/styles/pages/home.scss'
-import { Theme } from "@chakra-ui/react";
+import { getTranslations } from "next-intl/server";
 
 export default async function Page() {
 
   const animeListPromise = fetchAnimesAction();
   const gameListPromise = fetchGamesAction()
-  
+  const t = await getTranslations();
+
   return (
     <div id="page-home" className="page-content">
       <GreetingBackground />
       <Suspense fallback={<MediaRowLoading />}>
         <div id="animes">
-          <SectionHeader title="Miru Animes" link={{ href: '/asobu/', text: 'See More'}} />
+          <SectionHeader title={t('miru.title')} link={{ href: '/asobu/', text: 'See More'}} />
           <MediaRow actionPromise={animeListPromise} app="miru"/>
         </div>
       </Suspense>
       <Suspense fallback={<MediaRowLoading />}>
           <div id="games">
-            <SectionHeader title="Asobu Games" link={{ href: '/asobu/', text: 'See More'}} />
+            <SectionHeader title={t('asobu.title')}link={{ href: '/asobu/', text: 'See More'}} />
             <MediaRow actionPromise={gameListPromise} app="asobu" />
           </div>
       </Suspense>
